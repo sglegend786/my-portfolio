@@ -3,20 +3,16 @@ export default function Projects() {
     {
       title: "Student Performance Predictor",
       desc:
-        "ML model that predicts student academic performance based on study hours, attendance, and previous scores.",
-      tech: "Python • Scikit-learn • Streamlit",
+        "Interactive ML web application that predicts student performance based on study hours, attendance, and previous scores. Includes analytics dashboard, prediction history, and PDF report generation.",
+      tech: "Python • Scikit-learn • Streamlit • SQLite",
+      link: "https://studentperformanceprediction-s6kfvq3zbyaq4vvdax7p83.streamlit.app/",
     },
     {
       title: "Loan Approval Prediction",
       desc:
-        "Machine learning system that analyzes applicant data to predict loan approval decisions for financial institutions.",
-      tech: "Python • Pandas • Machine Learning",
-    },
-    {
-      title: "Face Recognition System",
-      desc:
-        "Computer vision project that detects and recognizes faces in real time using OpenCV and deep learning models.",
-      tech: "Python • OpenCV • Deep Learning",
+        "Machine learning system that analyzes applicant data and predicts loan approval decisions using classification algorithms.",
+      tech: "Python • Pandas • Machine Learning • Streamlit",
+      link: "https://loan-approval-prediction-b4tgqwrhxdc2znf3duyhf3.streamlit.app/",
     },
   ];
 
@@ -25,18 +21,41 @@ export default function Projects() {
       <h2 style={styles.heading}>Projects</h2>
 
       <p style={styles.subtext}>
-        Machine learning and development projects showcasing my problem-solving and full-stack skills.
+        Machine Learning, Artificial Intelligence, and Full-Stack Development
+        projects showcasing my technical skills and problem-solving abilities.
       </p>
 
       <div style={styles.grid}>
         {projects.map((project) => (
-          <div key={project.title} style={styles.card}>
-            <h3 style={styles.title}>{project.title}</h3>
+          <a
+            key={project.title}
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+            style={styles.link}
+          >
+            <div
+              style={styles.card}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "translateY(-10px)";
+                e.currentTarget.style.boxShadow =
+                  "0 20px 40px rgba(56,189,248,0.25)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "translateY(0)";
+                e.currentTarget.style.boxShadow =
+                  "0 0 20px rgba(56,189,248,0.05)";
+              }}
+            >
+              <h3 style={styles.title}>{project.title}</h3>
 
-            <p style={styles.desc}>{project.desc}</p>
+              <p style={styles.desc}>{project.desc}</p>
 
-            <p style={styles.tech}>{project.tech}</p>
-          </div>
+              <p style={styles.tech}>{project.tech}</p>
+
+              <p style={styles.linkText}>🚀 View Project →</p>
+            </div>
+          </a>
         ))}
       </div>
     </div>
@@ -46,67 +65,77 @@ export default function Projects() {
 const styles = {
   wrapper: {
     color: "white",
-    padding: "90px 20px",
+    padding: "100px 20px",
     textAlign: "center",
-    maxWidth: "1100px",
+    maxWidth: "1200px",
     margin: "0 auto",
   },
 
   heading: {
-    fontSize: "36px",
-    marginBottom: "10px",
-    fontWeight: "bold",
-    color: "#38bdf8", // 🔥 FIXED (no black text issue)
-    letterSpacing: "-0.5px",
+    fontSize: "42px",
+    fontWeight: "700",
+    color: "#38bdf8",
+    marginBottom: "12px",
   },
 
   subtext: {
-    opacity: 0.75,
-    marginBottom: "45px",
-    fontSize: "15px",
-    maxWidth: "650px",
-    marginLeft: "auto",
-    marginRight: "auto",
-    lineHeight: "1.5",
+    opacity: 0.8,
+    fontSize: "16px",
+    lineHeight: "1.7",
+    maxWidth: "700px",
+    margin: "0 auto 50px",
   },
 
   grid: {
     display: "flex",
-    gap: "20px",
     justifyContent: "center",
+    gap: "25px",
     flexWrap: "wrap",
   },
 
-  card: {
-    width: "300px",
-    padding: "22px",
-    borderRadius: "16px",
-    textAlign: "left",
+  link: {
+    textDecoration: "none",
+  },
 
-    background: "linear-gradient(145deg, rgba(56,189,248,0.08), rgba(168,85,247,0.05))",
+  card: {
+    width: "320px",
+    minHeight: "260px",
+    padding: "25px",
+    borderRadius: "20px",
+    background:
+      "linear-gradient(145deg, rgba(56,189,248,0.08), rgba(168,85,247,0.05))",
     border: "1px solid rgba(56,189,248,0.2)",
     backdropFilter: "blur(14px)",
     boxShadow: "0 0 20px rgba(56,189,248,0.05)",
+    textAlign: "left",
+    cursor: "pointer",
     transition: "all 0.3s ease",
   },
 
   title: {
-    fontSize: "18px",
-    marginBottom: "10px",
-    color: "#ffffff",
+    fontSize: "20px",
     fontWeight: "600",
+    marginBottom: "12px",
+    color: "#fff",
   },
 
   desc: {
     fontSize: "14px",
-    opacity: 0.78,
-    lineHeight: "1.5",
-    marginBottom: "12px",
+    lineHeight: "1.7",
+    opacity: 0.8,
+    marginBottom: "15px",
   },
 
   tech: {
-    fontSize: "12px",
-    fontWeight: "500",
+    fontSize: "13px",
     color: "#38bdf8",
+    fontWeight: "600",
+  },
+
+  linkText: {
+    marginTop: "15px",
+    fontSize: "13px",
+    color: "#38bdf8",
+    fontWeight: "600",
   },
 };

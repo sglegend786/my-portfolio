@@ -19,7 +19,7 @@ export default function Skills() {
   ];
 
   return (
-    <div style={styles.wrapper} id="skills">
+    <div style={styles.wrapper} id="skills" className="fade-in">
       <h2 style={styles.heading}>Skills</h2>
 
       <p style={styles.subtext}>
@@ -28,7 +28,11 @@ export default function Skills() {
 
       <div style={styles.container}>
         {skillCategories.map((cat) => (
-          <div key={cat.title} style={styles.card}>
+          <div
+            key={cat.title}
+            style={styles.card}
+            className="card-3d"
+          >
             <h3 style={styles.title}>{cat.title}</h3>
 
             <div style={styles.grid}>
@@ -52,13 +56,14 @@ const styles = {
     textAlign: "center",
     maxWidth: "1000px",
     margin: "0 auto",
+    position: "relative",
   },
 
   heading: {
-    fontSize: "36px",
+    fontSize: "38px",
     marginBottom: "10px",
-    fontWeight: "bold",
-    color: "#38bdf8", // 🔥 FIXED (no black text issue)
+    fontWeight: "700",
+    color: "#38bdf8",
     letterSpacing: "-0.5px",
   },
 
@@ -69,26 +74,30 @@ const styles = {
     maxWidth: "600px",
     marginLeft: "auto",
     marginRight: "auto",
-    lineHeight: "1.5",
+    lineHeight: "1.6",
   },
 
   container: {
     display: "flex",
     flexWrap: "wrap",
-    gap: "20px",
+    gap: "22px",
     justifyContent: "center",
   },
 
   card: {
-    width: "240px",
-    padding: "20px",
-    borderRadius: "16px",
+    width: "250px",
+    padding: "22px",
+    borderRadius: "18px",
     textAlign: "left",
 
-    background: "linear-gradient(145deg, rgba(56,189,248,0.08), rgba(168,85,247,0.05))",
-    border: "1px solid rgba(56,189,248,0.2)",
-    backdropFilter: "blur(14px)",
-    boxShadow: "0 0 20px rgba(56,189,248,0.05)",
+    background:
+      "linear-gradient(145deg, rgba(56,189,248,0.08), rgba(168,85,247,0.05))",
+
+    border: "1px solid rgba(56,189,248,0.25)",
+    backdropFilter: "blur(16px)",
+    boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
+
+    transition: "all 0.3s ease",
   },
 
   title: {
